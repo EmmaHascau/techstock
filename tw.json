@@ -6,6 +6,7 @@
     "condition": "new",
     "price": 99,
     "quantity": 5,
-    "category": "Accessories"
-  }
+    "category_id": 1
+  },
+  "categories": "categories"
 }

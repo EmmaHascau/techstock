@@ -23,5 +23,11 @@ Asked: Claude to check stages 1-8 against the guides before committing Stage 9.
 - Got: The root `.gitignore` ignored every `package.json`, so `backend/package.json` would never reach GitHub. There was also a stray root `package.json` with `react-router-dom`.
 Changed or rejected: I removed the root package files and kept only `node_modules/` and `.env` in the root `.gitignore`.
 
+### 4. Questions I asked to understand what changed
+- Why a new product with 2 pieces showed as "Unavailable". The form always sends `in_stock: false` on add, and I kept it like this because the automatic check expects a new item to start unchecked and then toggles it.
+- What the 4 vulnerabilities after `npm install` mean. They are in packages used by ESLint and the build tools (`cross-spawn`, `minimatch`), not in my code, and `npm audit fix` updates them.
+- What the "LF will be replaced by CRLF" warnings mean. Only line endings change between Linux and Windows, not the code.
+- Why the stage needs two separate commits, and why the checklist can only be written after the first push (the permalinks need the commit hash).
+
 ## What I learned / what did not work
 I learned why CORS has to be fixed on the server, why validation in the form is not enough when anyone can send data with curl, and which HTTP code fits each case (201, 204, 400, 404). curl in PowerShell handles quotes differently, so I tested from Git Bash.

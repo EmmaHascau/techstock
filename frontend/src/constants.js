@@ -8,11 +8,6 @@ export const CONDITION_LABELS = Object.fromEntries(
   CONDITIONS.map((c) => [c.value, c.label])
 );
 
-export const CATEGORIES = [
-  { value: "Accessories", label: "Accessories" },
-  { value: "Phone Parts", label: "Phone Parts" },
-];
-
 export const NAME_MAX = 100;
 export const DESCRIPTION_MAX = 300;
 

@@ -1,5 +1,4 @@
 export const CONDITIONS = ["new", "refurbished", "service"];
-export const CATEGORIES = ["Accessories", "Phone Parts"];
 const NAME_MAX = 100;
 const DESCRIPTION_MAX = 300;
 
@@ -44,12 +43,12 @@ export function validateProduct(body, { partial = false } = {}) {
     }
   }
 
-  if (!partial || has("category")) {
-    const cat = body.category ?? "Accessories";
-    if (!CATEGORIES.includes(cat)) {
-      errors.push(`category must be one of: ${CATEGORIES.join(", ")}`);
+  if (!partial || has("category_id")) {
+    const c = body.category_id ?? null;
+    if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+      errors.push("category_id must be a valid id or null");
     } else {
-      data.category = cat;
+      data.category_id = c;
     }
   }
 

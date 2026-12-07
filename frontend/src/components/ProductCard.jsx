@@ -28,7 +28,9 @@ export default function ProductCard({ product, onToggle, onDelete, onQuantityCha
         <span className={`badge badge-${product.condition}`}>
           {CONDITION_LABELS[product.condition] ?? product.condition}
         </span>
-        <span className={styles.metaText}>{product.category}</span>
+        {product.category_name && (
+          <span className={styles.metaText}>{product.category_name}</span>
+        )}
       </div>
 
       <div className={styles.foot}>

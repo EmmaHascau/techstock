@@ -23,5 +23,10 @@ Asked: How to render items dynamically using `.map()` with unique `key` attribut
 - Got: Instructions on using `produs.id` as a stable key and implementing early return checks for empty arrays.
 Changed or rejected: Applied `.map()` inside `ProdusList` with explicit `key` props and conditional rendering for empty inventories.
 
+### 4. Questions I asked to understand components and props
+- Why the list and the card are separate components. Each one has one job, and the card can be reused for every item.
+- How `{ produs }` in the parameters works. It takes the `produs` field directly from the props object.
+- Why every item in `.map()` needs a `key`. React uses it to know which card changed, was added or was removed; the id is stable, the index is not.
+
 ## What I learned / what did not work
 I learned how to break down a monolithic layout into reusable React components, how parent-to-child data flows via props, how object destructuring simplifies property access in function parameters, and how to safely render arrays with unique keys while avoiding console warnings.

@@ -23,5 +23,11 @@ Asked: Why the interface looked broken after Stage 6.
 - Got: The grid columns were uneven because of the implicit minimum width of 1fr; fixed with minmax(0, 1fr) minmax(0, 2fr). Cards rebuilt on the item-card styles from the mockup, with the stock toggle and delete button inside.
 Changed or rejected: Moved the chip watermark so it does not overlap the price.
 
+### 4. Questions I asked to understand the form and the CRUD operations
+- Why the list changes only after the server answers. The page should show only what was really saved, and the new id comes from the server.
+- How an error from the server reaches the form. `api.js` throws it, `handleAdd` lets it pass, and the form catches it and shows the message.
+- Why a `1fr` grid column can grow wider than expected. Its minimum width is the content; `minmax(0, 1fr)` removes that minimum.
+- What `data-testid` and `tw.json` are for. The automatic check uses them to find the form, the cards and the field names of my theme.
+
 ## What I learned / what did not work
 I learned that the server must confirm a change before the list is updated, why the error must travel from api.js through handleAdd back to the form, and that a 1fr grid column can grow because of its content unless it is written as minmax(0, 1fr).

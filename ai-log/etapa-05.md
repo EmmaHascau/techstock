@@ -23,5 +23,10 @@ Asked: How to add a smooth fade/rotate transition for the theme toggle using cle
 - Got: Inline SVG code for the sun/moon icons, rotation keyframes, and updated glow filters for the circuit trace.
 Changed or rejected: Integrated the animated SVG toggle button and polished the header's technical look.
 
+### 4. Questions I asked to understand state and the theme switch
+- Why the theme is kept in `useState` and not in a normal variable. A normal variable resets on every render and does not update the page.
+- Why the theme is set with the `data-theme` attribute on the page. The CSS variables change under `[data-theme="dark"]`, so one attribute changes the whole look.
+- How the app knows the system theme at the start. `window.matchMedia("(prefers-color-scheme: dark)")` gives the initial value for the state.
+
 ## What I learned / what did not work
 I learned how to manage application-wide themes cleanly with React state and CSS custom properties, how to handle system color schemes dynamically, and how to improve a UI's polish with custom SVG micro-interactions and smooth transition keyframes.

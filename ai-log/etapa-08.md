@@ -23,5 +23,11 @@ Asked: Why the app showed a blank screen or hook errors, how to make unchecking 
 - Got: Replaced stale `./App.css` imports and added missing exports (`fetchProdus` in `api.js` and `CONDITII`, `ETICHETE_CONDITIE`, `CATEGORII` in `constants.js`), updated `handleToggle` so unchecking `in_stock` sets `quantity` to `0` while checking sets `quantity` to at least `1`, and increased bottom padding in `Layout.module.css` to separate the controls from the animated circuit trace.
 Changed or rejected: Kept product seeding light during the JSON Server phase rather than manually adding large datasets before connecting the real database later.
 
+### 4. Questions I asked to understand routing and CSS Modules
+- Why `<Link>` is used instead of `<a href>`. A normal link reloads the whole page and loses the state; `<Link>` only changes the address.
+- Why the home link needs `end` in `<NavLink end to="/">`. Without it, `/` matches every address and the link always looks active.
+- Why `useParams()` gives the id as text. Everything in the URL is text, so it has to be compared or converted carefully.
+- What CSS Modules change. Class names get a unique suffix at build time, so `.card` in one component cannot clash with `.card` in another.
+
 ## What I learned / what did not work
 I learned why `<NavLink end to="/">` is needed so the home link does not stay active on `/despre` or `/produse/:id`, why `useParams()` returns a string and `useEffect` in `ProdusDetaliuPage` should depend on `[id]` without calling `setLoading(true)` synchronously at the top of the effect, and how CSS Modules scope class names (`styles.*`) separately from global classes in `index.css`.

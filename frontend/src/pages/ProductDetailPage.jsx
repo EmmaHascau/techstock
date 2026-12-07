@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { fetchProduct } from "../api.js";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import ProductForm from "../components/ProductForm.jsx";
+import { deleteProduct, fetchCategories, fetchProduct, updateProduct } from "../api.js";
 import { CONDITION_LABELS, stockLevel } from "../constants.js";
 import styles from "./ProductDetailPage.module.css";
 
@@ -13,16 +14,21 @@ function formatDate(iso) {
 
 export default function ProductDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [editing, setEditing] = useState(false);
+  const [actionError, setActionError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let ignore = false;
-    fetchProduct(id)
-      .then((data) => {
+    Promise.all([fetchProduct(id), fetchCategories()])
+      .then(([productData, categoryData]) => {
         if (!ignore) {
-          setProduct(data);
+          setProduct(productData);
+          setCategories(categoryData);
           setError(null);
         }
       })
@@ -52,6 +58,44 @@ export default function ProductDetailPage() {
           The product could not be loaded: {error}
         </p>
         <Link to="/">Back to products</Link>
+      </section>
+    );
+  }
+
+  async function handleSave(changes) {
+    const updated = await updateProduct(product.id, changes);
+    setProduct(updated);
+    setEditing(false);
+    setActionError(null);
+  }
+
+  async function handleDelete() {
+    if (!window.confirm(`Delete "${product.name}"?`)) return;
+    try {
+      await deleteProduct(product.id);
+      navigate("/");
+    } catch (err) {
+      setActionError(`Could not delete the product: ${err.message}`);
+    }
+  }
+
+  if (editing) {
+    return (
+      <section className={`panel ${styles.detail}`} data-testid="detail">
+        <h2 className={styles.title} data-testid="detail-title">
+          Edit: {product.name}
+        </h2>
+        <ProductForm
+          categories={categories}
+          initial={product}
+          onSubmit={handleSave}
+          submitLabel="Save changes"
+          resetAfterSave={false}
+          showStatus
+        />
+        <button type="button" className={styles.cancel} onClick={() => setEditing(false)}>
+          Cancel
+        </button>
       </section>
     );
   }
@@ -87,7 +131,7 @@ export default function ProductDetailPage() {
         </dd>
 
         <dt>Category</dt>
-        <dd>{product.category}</dd>
+        <dd>{product.category_name ?? "No category"}</dd>
 
         <dt>Price</dt>
         <dd>
@@ -123,6 +167,31 @@ export default function ProductDetailPage() {
           )}
         </dd>
       </dl>
+
+      {actionError && (
+        <p className="error" data-testid="error">
+          {actionError}
+        </p>
+      )}
+
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={`btn ${styles.edit}`}
+          onClick={() => setEditing(true)}
+          data-testid="detail-edit"
+        >
+          Edit
+        </button>
+        <button
+          type="button"
+          className="btn-danger"
+          onClick={handleDelete}
+          data-testid="detail-delete"
+        >
+          Delete
+        </button>
+      </div>
     </section>
   );
 }

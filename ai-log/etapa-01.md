@@ -25,5 +25,11 @@ Asked: Structuring a responsive two-column grid that cleanly collapses on mobile
 - Got: CSS Grid with `1fr 2fr` transitioning to `1fr` in `@media`, paired with distinct `:focus-visible` styling for comprehensive keyboard accessibility.
 Changed or rejected: Implemented and verified the transition breakpoints directly within the browser DevTools. I further refined the mobile layout by adjusting the padding values, removing the decorative pseudo-elements on smaller screens to maximize usable space, and ensuring the interface strictly adheres to the single-column requirement for viewports under 700px.
 
+### 4. Questions I asked to understand the structure and the theme
+- Why semantic tags like `<section>`, `<header>` and `<label>` are better than plain `<div>` wrappers. They describe the content, so screen readers and keyboard users can move through the page, and the code is easier to read.
+- Why the AI colors needed manual changes. Some pairs did not have enough contrast to be readable, especially in dark mode.
+- How `prefers-color-scheme: dark` works together with CSS custom properties. The browser tells the page which theme the system uses, and only the values of the variables change, not the rules.
+- Why the grid uses `1fr 2fr` and when it switches to one column. Below 700px the two columns are too narrow, so `@media` changes the grid to `1fr`.
+
 ## What I learned / what did not work
 I practiced configuring CSS custom properties for effortless dark mode toggling, selecting cohesive typography pairings for a technical dashboard, and building responsive flexbox and grid layouts. I also learned that directly integrating AI-generated color palettes often results in suboptimal contrast ratios for accessibility, requiring extensive manual fine-tuning and visual testing to ensure legibility standards are met across both the light and dark themes. The integration of semantic HTML elements substantially improved both the logical structure of the web application and its overall code maintainability.

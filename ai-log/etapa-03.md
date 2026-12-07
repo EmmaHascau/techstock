@@ -23,5 +23,10 @@ Asked: How to display raw data as a formatted string using `<pre>` and `JSON.str
 - Got: Breakdown of the replacer (`null`) and spacing (`2`) arguments alongside the layout function of the preformatted text element.
 Changed or rejected: Implemented `{JSON.stringify(produse, null, 2)}` wrapped in a `<pre>` tag for staging phase verification.
 
+### 4. Questions I asked to understand the move to React
+- Why `StrictMode` renders components twice in development. It helps find side effects that would cause bugs later; in production it renders once.
+- Why the sample data is declared outside `App()`. Inside the function it would be created again on every render.
+- What the `null` and `2` arguments of `JSON.stringify` mean. `null` keeps all fields and `2` adds indentation, so the data is readable inside `<pre>`.
+
 ## What I learned / what did not work
 I learned how to migrate a static HTML layout into a modern React component structure using Vite, how variable scoping impacts component re-renders, and how to safely inspect state data in raw text format during early development stages.

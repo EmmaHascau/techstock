@@ -1,14 +1,32 @@
 import { useState } from "react";
-import { CATEGORIES, CONDITIONS, DESCRIPTION_MAX, NAME_MAX } from "../constants.js";
+import { CONDITIONS, DESCRIPTION_MAX, NAME_MAX } from "../constants.js";
 import styles from "./ProductForm.module.css";
 
-export default function ProductForm({ onAdd }) {
-  const [name, setName] = useState("");
-  const [condition, setCondition] = useState("new");
-  const [price, setPrice] = useState("");
-  const [quantity, setQuantity] = useState("");
-  const [category, setCategory] = useState("Accessories");
-  const [description, setDescription] = useState("");
+const EMPTY = {
+  name: "",
+  condition: "new",
+  price: "",
+  quantity: "",
+  category_id: null,
+  description: "",
+  in_stock: false,
+};
+
+export default function ProductForm({
+  categories = [],
+  initial = EMPTY,
+  onSubmit,
+  submitLabel = "Add to inventory",
+  resetAfterSave = true,
+  showStatus = false,
+}) {
+  const [name, setName] = useState(initial.name);
+  const [condition, setCondition] = useState(initial.condition);
+  const [price, setPrice] = useState(String(initial.price));
+  const [quantity, setQuantity] = useState(String(initial.quantity));
+  const [categoryId, setCategoryId] = useState(initial.category_id);
+  const [description, setDescription] = useState(initial.description ?? "");
+  const [inStock, setInStock] = useState(initial.in_stock);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -37,6 +55,16 @@ export default function ProductForm({ onAdd }) {
     return null;
   }
 
+  function reset() {
+    setName(EMPTY.name);
+    setCondition(EMPTY.condition);
+    setPrice(EMPTY.price);
+    setQuantity(EMPTY.quantity);
+    setCategoryId(EMPTY.category_id);
+    setDescription(EMPTY.description);
+    setInStock(EMPTY.in_stock);
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     const problem = validate();
@@ -49,22 +77,16 @@ export default function ProductForm({ onAdd }) {
     setSubmitting(true);
 
     try {
-      await onAdd({
+      await onSubmit({
         name: name.trim(),
         condition,
         price: Number(price),
         quantity: Number(quantity),
-        category,
+        category_id: categoryId,
         description: description.trim(),
-        in_stock: false,
-        added_at: new Date().toISOString(),
+        in_stock: inStock,
       });
-      setName("");
-      setCondition("new");
-      setPrice("");
-      setQuantity("");
-      setCategory("Accessories");
-      setDescription("");
+      if (resetAfterSave) reset();
     } catch (err) {
       setError({ field: "", message: err.message });
     } finally {
@@ -139,13 +161,14 @@ export default function ProductForm({ onAdd }) {
       <label>
         Category
         <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          data-testid="form-category"
+          value={categoryId ?? ""}
+          onChange={(e) => setCategoryId(e.target.value === "" ? null : Number(e.target.value))}
+          data-testid="form-category_id"
         >
-          {CATEGORIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
+          <option value="">No category</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
             </option>
           ))}
         </select>
@@ -164,6 +187,18 @@ export default function ProductForm({ onAdd }) {
         />
       </label>
 
+      {showStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={inStock}
+            onChange={(e) => setInStock(e.target.checked)}
+            data-testid="form-in_stock"
+          />
+          In stock
+        </label>
+      )}
+
       {error && (
         <p className="error" id="form-error" role="alert" data-testid="form-error">
           {error.message}
@@ -176,7 +211,7 @@ export default function ProductForm({ onAdd }) {
         disabled={submitting}
         data-testid="form-submit"
       >
-        {submitting ? "Saving..." : "Add to inventory"}
+        {submitting ? "Saving..." : submitLabel}
       </button>
     </form>
   );

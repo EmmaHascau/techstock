@@ -92,3 +92,36 @@
     margin-bottom: 14px;
   }
 }
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.edit:hover {
+  background: var(--accent-hover);
+}
+
+.cancel {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: var(--accent-soft);
+}

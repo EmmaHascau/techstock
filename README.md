@@ -28,9 +28,13 @@ Sample data used across all stages:
 Details per stage: see the ai-log/ folder.
 
 ## How to run
-Two terminals, from the repository root:
-- `cd backend && npm install && npm run dev` (API on http://localhost:3001)
-- `cd frontend && npm install && npm run dev` (app on http://localhost:5173)
+Needs Docker Desktop. From the repository root:
+1. Copy `.env.example` to `.env` and `backend/.env.example` to `backend/.env`; `DB_PASSWORD` must be the same in both.
+2. `docker compose up -d` starts MariaDB (wait until `docker compose ps` shows `healthy`).
+3. `cd backend && npm install && npm run dev` (API on http://localhost:3001)
+4. `cd frontend && npm install && npm run dev` (app on http://localhost:5173)
+
+`docker compose down -v` deletes the data; the next `up -d` loads the sample data from `database/schema.sql` again.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. produse.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -64,6 +68,9 @@ Multi-page SPA built with `react-router-dom` (`BrowserRouter`, `Routes`, `Layout
 ## Stage 9: own backend
 json-server is gone. The API is an Express server in `backend/`, with REST routes for products, server side validation, clear error messages in the `{ error: "..." }` format and CORS. Data is still kept in memory and resets on restart.
 
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. Data lives in three tables (`users`, `categories`, `products`) with foreign keys, every query is parameterized, and a LEFT JOIN brings the category name with every product. Products can be edited and deleted from the detail page, with the same form used for adding.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -74,7 +81,8 @@ json-server is gone. The API is an Express server in `backend/`, with REST route
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 ## Verification table
 

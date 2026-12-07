@@ -5,6 +5,7 @@ import ProductForm from "../components/ProductForm.jsx";
 import {
   createProduct,
   deleteProduct,
+  fetchCategories,
   fetchProducts,
   updateProduct,
 } from "../api.js";
@@ -15,7 +16,7 @@ function matches(product, query) {
   const needle = query.toLowerCase();
   return [
     product.name,
-    product.category,
+    product.category_name ?? "",
     CONDITION_LABELS[product.condition] ?? product.condition,
     product.description ?? "",
   ].some((value) => String(value).toLowerCase().includes(needle));
@@ -23,6 +24,7 @@ function matches(product, query) {
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchParams] = useSearchParams();
@@ -33,8 +35,14 @@ export default function ProductsPage() {
 
     async function load() {
       try {
-        const data = await fetchProducts();
-        if (!ignore) setProducts(data);
+        const [productData, categoryData] = await Promise.all([
+          fetchProducts(),
+          fetchCategories(),
+        ]);
+        if (!ignore) {
+          setProducts(productData);
+          setCategories(categoryData);
+        }
       } catch (err) {
         if (!ignore) {
           setError(
@@ -55,7 +63,7 @@ export default function ProductsPage() {
 
   async function handleAdd(newProduct) {
     const created = await createProduct(newProduct);
-    setProducts((prev) => [...prev, created]);
+    setProducts((prev) => [created, ...prev]);
     setError(null);
   }
 
@@ -108,7 +116,7 @@ export default function ProductsPage() {
       <section className={`panel ${styles.formPanel}`} aria-labelledby="add-title">
         <h2 id="add-title">Add a product</h2>
         <p className="panel-hint">Fill in the details and the product enters the inventory.</p>
-        <ProductForm onAdd={handleAdd} />
+        <ProductForm categories={categories} onSubmit={handleAdd} />
       </section>
 
       <section className={`panel ${styles.listPanel}`} aria-labelledby="list-title">
