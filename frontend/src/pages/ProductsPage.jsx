@@ -38,7 +38,7 @@ export default function ProductsPage() {
       } catch (err) {
         if (!ignore) {
           setError(
-            `Could not load the products: ${err.message}. Is the API running? Start it with "npm run api".`
+            `Could not load the products: ${err.message}. Is the API running? Start it with "npm run dev" in backend/.`
           );
         }
       } finally {

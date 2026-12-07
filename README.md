@@ -28,7 +28,9 @@ Sample data used across all stages:
 Details per stage: see the ai-log/ folder.
 
 ## How to run
-Navigate to the `frontend/` folder, install dependencies (`npm install`), and run the development server (`npm run dev`). Open the local URL provided by Vite in your browser.
+Two terminals, from the repository root:
+- `cd backend && npm install && npm run dev` (API on http://localhost:3001)
+- `cd frontend && npm install && npm run dev` (app on http://localhost:5173)
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. produse.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -59,6 +61,9 @@ Controlled form (`ProdusForm`) with local validation, full CRUD operations via `
 ## Stage 8: routing and detail page
 Multi-page SPA built with `react-router-dom` (`BrowserRouter`, `Routes`, `Layout` with `Outlet`, `NavLink`, `useParams`), dedicated pages (`ProductsPage`, `ProductDetailPage`, `AboutPage`, `NotFoundPage`), shared constants in `constants.js`, single-item fetch in `api.js`, and component/page styles split into `index.css` and CSS Modules (`*.module.css`).
 
+## Stage 9: own backend
+json-server is gone. The API is an Express server in `backend/`, with REST routes for products, server side validation, clear error messages in the `{ error: "..." }` format and CORS. Data is still kept in memory and resets on restart.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -68,6 +73,8 @@ Multi-page SPA built with `react-router-dom` (`BrowserRouter`, `Routes`, `Layout
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 ## Verification table
 
