@@ -30,6 +30,7 @@ Details per stage: see the ai-log/ folder.
 ## How to run
 Needs Docker Desktop. From the repository root:
 1. Copy `.env.example` to `.env` and `backend/.env.example` to `backend/.env`; `DB_PASSWORD` must be the same in both.
+   In `backend/.env`, set `JWT_SECRET` to a long random string (at least 32 characters), generated with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
 2. `docker compose up -d` starts MariaDB (wait until `docker compose ps` shows `healthy`).
 3. `cd backend && npm install && npm run dev` (API on http://localhost:3001)
 4. `cd frontend && npm install && npm run dev` (app on http://localhost:5173)
@@ -71,6 +72,9 @@ json-server is gone. The API is an Express server in `backend/`, with REST route
 ## Stage 10: MariaDB and full CRUD
 MariaDB runs in Docker. Data lives in three tables (`users`, `categories`, `products`) with foreign keys, every query is parameterized, and a LEFT JOIN brings the category name with every product. Products can be edited and deleted from the detail page, with the same form used for adding.
 
+## Stage 11: authentication
+Register and login with passwords stored as bcrypt hashes and JWT tokens. `/products` needs a valid token, every product belongs to a user, and the user id always comes from the token, never from the request body. Another user's product answers 404. Demo accounts: ana@techstock.local and bogdan@techstock.local, password parola123.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -82,7 +86,8 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categories`, `prod
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 ## Verification table
 

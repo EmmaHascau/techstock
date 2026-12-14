@@ -7,6 +7,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext.jsx";
 import styles from "./Layout.module.css";
 
 const TRACE_FAINT = "M0 32 " + "h200 l24 -10 h120 l24 10 h32 ".repeat(6);
@@ -21,6 +22,7 @@ function navClass({ isActive }) {
 }
 
 export default function Layout() {
+  const { user, logout } = useAuth();
   const [theme, setTheme] = useState(initialTheme);
   const [searchParams] = useSearchParams();
   const location = useLocation();
@@ -35,6 +37,11 @@ export default function Layout() {
     const value = e.target.value;
     const target = value === "" ? "/" : `/?q=${encodeURIComponent(value)}`;
     navigate(target, { replace: location.pathname === "/" });
+  }
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
   }
 
   function handleTheme() {
@@ -67,45 +74,75 @@ export default function Layout() {
           </Link>
 
           <nav className={styles.nav} data-testid="nav">
-            <NavLink to="/" end className={navClass}>
-              Products
-            </NavLink>
+            {user && (
+              <NavLink to="/" end className={navClass}>
+                Products
+              </NavLink>
+            )}
             <NavLink to="/about" className={navClass}>
               About
             </NavLink>
+            {!user && (
+              <>
+                <NavLink to="/login" className={navClass}>
+                  Log in
+                </NavLink>
+                <NavLink to="/register" className={navClass}>
+                  Register
+                </NavLink>
+              </>
+            )}
           </nav>
 
-          <form
-            className={styles.search}
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <svg
-              className={styles.searchIcon}
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          {user && (
+            <form
+              className={styles.search}
+              role="search"
+              onSubmit={(e) => e.preventDefault()}
             >
-              <circle cx="11" cy="11" r="7" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              type="search"
-              className={styles.searchInput}
-              value={query}
-              onChange={handleSearch}
-              placeholder="Search..."
-              aria-label="Search products"
-              autoComplete="off"
-              data-testid="search"
-            />
-          </form>
+              <svg
+                className={styles.searchIcon}
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                className={styles.searchInput}
+                value={query}
+                onChange={handleSearch}
+                placeholder="Search..."
+                aria-label="Search products"
+                autoComplete="off"
+                data-testid="search"
+              />
+            </form>
+          )}
+
+          {user && (
+            <div className={styles.account}>
+              <span className={styles.user} data-testid="user-name">
+                {user.nume}
+              </span>
+              <button
+                type="button"
+                className={styles.logout}
+                onClick={handleLogout}
+                data-testid="logout"
+              >
+                Log out
+              </button>
+            </div>
+          )}
 
           <button
             type="button"

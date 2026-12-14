@@ -4,8 +4,6 @@ import { parseId, validateProduct } from "../validation.js";
 
 const router = Router();
 
-const DEMO_USER_ID = 1;
-
 const SELECT_PRODUCT = `
   SELECT p.id, p.name, p.in_stock, p.\`condition\`, p.price, p.quantity,
          p.description, p.category_id, c.name AS category_name, p.added_at
@@ -31,7 +29,7 @@ async function loadProduct(req, res) {
     res.status(400).json({ error: "Invalid id" });
     return null;
   }
-  const product = await getProduct(id, DEMO_USER_ID);
+  const product = await getProduct(id, req.user.id);
   if (!product) {
     res.status(404).json({ error: "The product does not exist" });
     return null;
@@ -42,7 +40,7 @@ async function loadProduct(req, res) {
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
     `${SELECT_PRODUCT} WHERE p.user_id = ? ORDER BY p.added_at DESC, p.id DESC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
   res.json(rows.map(mapProduct));
 });
@@ -62,7 +60,7 @@ router.post("/", async (req, res) => {
        (user_id, category_id, name, in_stock, \`condition\`, price, quantity, description)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       data.category_id,
       data.name,
       data.in_stock,
@@ -72,7 +70,7 @@ router.post("/", async (req, res) => {
       data.description,
     ]
   );
-  res.status(201).json(await getProduct(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getProduct(result.insertId, req.user.id));
 });
 
 router.patch("/:id", async (req, res) => {
@@ -90,9 +88,9 @@ router.patch("/:id", async (req, res) => {
   await pool.query(`UPDATE products SET ${set} WHERE id = ? AND user_id = ?`, [
     ...columns.map((col) => data[col]),
     product.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
-  res.json(await getProduct(product.id, DEMO_USER_ID));
+  res.json(await getProduct(product.id, req.user.id));
 });
 
 router.delete("/:id", async (req, res) => {
@@ -100,7 +98,7 @@ router.delete("/:id", async (req, res) => {
   if (!product) return;
   await pool.query("DELETE FROM products WHERE id = ? AND user_id = ?", [
     product.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
   res.status(204).end();
 });

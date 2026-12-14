@@ -325,3 +325,31 @@
     padding: 0 16px;
   }
 }
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logout {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.logout:hover {
+  opacity: 1;
+  background: var(--accent-soft);
+}
