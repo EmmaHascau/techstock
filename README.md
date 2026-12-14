@@ -28,14 +28,14 @@ Sample data used across all stages:
 Details per stage: see the ai-log/ folder.
 
 ## How to run
-Needs Docker Desktop. From the repository root:
-1. Copy `.env.example` to `.env` and `backend/.env.example` to `backend/.env`; `DB_PASSWORD` must be the same in both.
-   In `backend/.env`, set `JWT_SECRET` to a long random string (at least 32 characters), generated with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
-2. `docker compose up -d` starts MariaDB (wait until `docker compose ps` shows `healthy`).
-3. `cd backend && npm install && npm run dev` (API on http://localhost:3001)
-4. `cd frontend && npm install && npm run dev` (app on http://localhost:5173)
+With Docker (the way the project is delivered), from the repository root:
 
-`docker compose down -v` deletes the data; the next `up -d` loads the sample data from `database/schema.sql` again.
+    cp .env.example .env
+    docker compose up --build
+
+App: http://localhost:8080 · API: http://localhost:3001. Demo accounts: ana@techstock.local and bogdan@techstock.local, password parola123. `docker compose down` stops everything and keeps the data; `docker compose down -v` also deletes the database, so `database/schema.sql` runs again on the next start.
+
+For development with live reload (`npm run dev`): copy `backend/.env.example` to `backend/.env` with the same `DB_PASSWORD` and a `JWT_SECRET` of at least 32 characters, publish the database port by adding `ports: ["3306:3306"]` to the `db` service, then run `npm run dev` in `backend/` and in `frontend/` (app on http://localhost:5173).
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. produse.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -75,6 +75,9 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categories`, `prod
 ## Stage 11: authentication
 Register and login with passwords stored as bcrypt hashes and JWT tokens. `/products` needs a valid token, every product belongs to a user, and the user id always comes from the token, never from the request body. Another user's product answers 404. Demo accounts: ana@techstock.local and bogdan@techstock.local, password parola123.
 
+## Stage 12: Docker Compose
+The whole app runs with one command: nginx serves the built frontend, Node runs the API, MariaDB keeps the data. The backend waits until the database is healthy and retries the connection, and nginx sends every unknown address to `index.html`, so refreshing a detail page works.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -87,7 +90,8 @@ Register and login with passwords stored as bcrypt hashes and JWT tokens. `/prod
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
-- [ ] Stage 12: Docker Compose
+- [x] Stage 12: Docker Compose
+- [ ] Stage 13: final presentation
 
 ## Verification table
 
